@@ -69,6 +69,42 @@ const demoStates = [
   },
 ];
 
+const caseStates = {
+  modify: {
+    sourceMeta: "模板 + 论文 · 已脱敏虚构样例",
+    sourceQuote: "“模板规定正文宋体小四、1.5 倍行距；论文当前为宋体五号、单倍行距。”",
+    judgmentMeta: "把规则转换成可验证的差异",
+    judgmentTitle: "存在明确差异，可以进入确认流程",
+    judgmentText: "页边距、正文和表题存在可定位差异；公式与复杂对象默认保护。",
+    outputMeta: "结构化输出 · 可验证的 Word 交付",
+    outputTitle: "生成候选 Word，确认后交付",
+    outputText: "完成内容数量、对象结构、分页和逐页视觉检查后，提供可下载文件。",
+    proof: "适合展示完整修改闭环",
+  },
+  preserve: {
+    sourceMeta: "模板 + 已规范论文 · 已脱敏虚构样例",
+    sourceQuote: "“复核页边距、标题、正文、表题和分页后，论文当前格式已满足全部确认规则。”",
+    judgmentMeta: "只修改不合规项",
+    judgmentTitle: "没有可安全修改的格式差异",
+    judgmentText: "规则已经满足，继续重写文档只会增加分页和复杂对象变化风险。",
+    outputMeta: "零修改交付 · 字节一致证据",
+    outputTitle: "保留原稿，不制造无意义变更",
+    outputText: "返回检测结论、校验摘要和原文件，证明未发生内容或格式重写。",
+    proof: "适合验证零修改保护模式",
+  },
+  handoff: {
+    sourceMeta: "旧版 .doc + 修订记录 · 风险演示",
+    sourceQuote: "“文件包含无法稳定映射的旧版对象和修订记录，自动修改可能改变原始布局。”",
+    judgmentMeta: "风险优先于自动完成",
+    judgmentTitle: "当前任务必须停止并转人工介入",
+    judgmentText: "自动流程保留原文件，不绕过门槛；只输出阻断原因、影响范围和人工操作建议。",
+    outputMeta: "异常报告 · 人工兜底清单",
+    outputTitle: "不生成伪成功的 Word 文件",
+    outputText: "由用户明确授权人工处理后，再在独立流程中修改并重新执行交付验证。",
+    proof: "适合展示停止条件和人工兜底",
+  },
+};
+
 let currentState = 0;
 
 const agentContent = document.querySelector("#agent-content");
@@ -78,6 +114,16 @@ const previewState = document.querySelector("#preview-state");
 const downloadSample = document.querySelector("#download-sample");
 const scanOverlay = document.querySelector("#scan-overlay");
 const conversation = document.querySelector("#conversation");
+const caseTabs = document.querySelectorAll(".case-tab");
+const caseSourceMeta = document.querySelector("#case-source-meta");
+const caseSourceQuote = document.querySelector("#case-source-quote");
+const caseJudgmentMeta = document.querySelector("#case-judgment-meta");
+const caseJudgmentTitle = document.querySelector("#case-judgment-title");
+const caseJudgmentText = document.querySelector("#case-judgment-text");
+const caseOutputMeta = document.querySelector("#case-output-meta");
+const caseOutputTitle = document.querySelector("#case-output-title");
+const caseOutputText = document.querySelector("#case-output-text");
+const caseProof = document.querySelector("#case-proof");
 
 function drawIcons() {
   if (window.lucide) {
@@ -124,6 +170,30 @@ function resetDemo() {
   renderState();
 }
 
+function renderCase(caseName) {
+  const state = caseStates[caseName];
+  if (!state) {
+    return;
+  }
+
+  caseSourceMeta.textContent = state.sourceMeta;
+  caseSourceQuote.textContent = state.sourceQuote;
+  caseJudgmentMeta.textContent = state.judgmentMeta;
+  caseJudgmentTitle.textContent = state.judgmentTitle;
+  caseJudgmentText.textContent = state.judgmentText;
+  caseOutputMeta.textContent = state.outputMeta;
+  caseOutputTitle.textContent = state.outputTitle;
+  caseOutputText.textContent = state.outputText;
+  caseProof.textContent = state.proof;
+
+  caseTabs.forEach((tab) => {
+    const selected = tab.dataset.case === caseName;
+    tab.classList.toggle("active", selected);
+    tab.setAttribute("aria-selected", String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+  });
+}
+
 if (nextButton) {
   nextButton.addEventListener("click", advanceDemo);
 }
@@ -134,6 +204,10 @@ downloadSample.addEventListener("click", (event) => {
   if (currentState !== 4) {
     event.preventDefault();
   }
+});
+
+caseTabs.forEach((tab) => {
+  tab.addEventListener("click", () => renderCase(tab.dataset.case));
 });
 
 drawIcons();
