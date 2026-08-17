@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta
+      name="description"
+      content="论文格式修改 Agent 的静态交互演示，展示工作流程、规范、能力边界和隐私保护。"
+    />
+    <title>论文格式修改 Agent | 交互演示</title>
+    <link rel="icon" href="./favicon.png" type="image/png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#experience" aria-label="论文格式修改 Agent 首页">
+        <span class="brand-mark"><i data-lucide="file-check-2"></i></span>
+        <span>
+          <strong>论文格式修改 Agent</strong>
+          <small>公开交互演示</small>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#experience">体验</a>
+        <a href="#capabilities">能力</a>
+        <a href="#standards">规范</a>
+        <a href="#boundaries">边界</a>
+      </nav>
+      <span class="privacy-state"><i data-lucide="shield-check"></i>无 API 连接</span>
+    </header>
+
+    <main>
+      <section class="experience-band" id="experience">
+        <div class="experience-heading">
+          <div>
+            <p class="eyebrow">可点击的完整工作流</p>
+            <h1>把论文模板和待修改论文，变成可确认、可验证的 Word 交付件</h1>
+          </div>
+          <p class="intro">
+            下方使用完全虚构的示例文件。所有交互都在浏览器本地运行，不上传文件，不调用真实 Agent。
+          </p>
+        </div>
+
+        <div class="workspace-shell">
+          <section class="conversation-tool" aria-labelledby="demo-title">
+            <div class="tool-header">
+              <div>
+                <span class="presence-dot" aria-hidden="true"></span>
+                <strong id="demo-title">论文排版</strong>
+                <small>演示会话</small>
+              </div>
+              <button class="icon-button" id="reset-demo" type="button" title="重置演示" aria-label="重置演示">
+                <i data-lucide="rotate-ccw"></i>
+              </button>
+            </div>
+
+            <div class="conversation" id="conversation" aria-live="polite">
+              <div class="message user-message">
+                <p>第一个文件是论文模板，第二个文件是待修改论文。请检测并按要求修改格式。</p>
+                <div class="file-list" aria-label="示例附件">
+                  <span><i data-lucide="file-text"></i>清河大学论文模板.docx</span>
+                  <span><i data-lucide="file-text"></i>校园数字学习行为研究.docx</span>
+                </div>
+              </div>
+
+              <div class="message agent-message" id="agent-message">
+                <div class="agent-avatar"><i data-lucide="bot"></i></div>
+                <div class="agent-content" id="agent-content">
+                  <p>示例文件已就绪。我会先检查文件完整性和用途，不会直接修改原文。</p>
+                  <div class="agent-actions">
+                    <button class="primary-button" id="next-step" type="button">
+                      <i data-lucide="scan-search"></i><span>开始检测</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-strip" aria-label="处理阶段">
+              <span class="active" data-stage="0">文件检查</span>
+              <span data-stage="1">规则提取</span>
+              <span data-stage="2">用户确认</span>
+              <span data-stage="3">格式修改</span>
+              <span data-stage="4">交付验证</span>
+            </div>
+          </section>
+
+          <aside class="document-tool" aria-label="示例文档预览">
+            <div class="preview-toolbar">
+              <div>
+                <strong>输出预览</strong>
+                <small id="preview-state">等待检测</small>
+              </div>
+              <span class="page-count">1 / 2</span>
+            </div>
+            <div class="document-canvas">
+              <img src="./assets/sample-page-1.png" alt="虚构示例论文第一页预览" />
+              <div class="scan-overlay" id="scan-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="preview-footer">
+              <span><i data-lucide="lock-keyhole"></i>公开虚构素材</span>
+              <a class="download-link disabled" id="download-sample" href="./assets/改 校园数字学习行为研究.docx" download aria-disabled="true">
+                <i data-lucide="download"></i>下载示例
+              </a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="content-band capability-band" id="capabilities">
+        <div class="section-heading">
+          <p class="eyebrow">它能处理什么</p>
+          <h2>格式修改从规则确认开始</h2>
+          <p>文字规范和参考模板会被转换成可追溯的清单，只有用户确认后才进入修改。</p>
+        </div>
+        <div class="capability-table" role="table" aria-label="Agent 能力表">
+          <div class="capability-row header-row" role="row">
+            <span role="columnheader">处理对象</span><span role="columnheader">可检测与修改的属性</span><span role="columnheader">保护方式</span>
+          </div>
+          <div class="capability-row" role="row">
+            <span role="cell"><i data-lucide="panel-top"></i>页面与分节</span><span role="cell">纸张、方向、页边距、页眉页脚和页码</span><span role="cell">先建立分节映射，有歧义时停止</span>
+          </div>
+          <div class="capability-row" role="row">
+            <span role="cell"><i data-lucide="heading-1"></i>标题与正文</span><span role="cell">字体、字号、行距、段距、缩进和大纲级别</span><span role="cell">按内容类型限定修改范围</span>
+          </div>
+          <div class="capability-row" role="row">
+            <span role="cell"><i data-lucide="table-2"></i>表格与题注</span><span role="cell">文字、对齐、行距、重复标题行和跨页规则</span><span role="cell">保留表格数据与结构</span>
+          </div>
+          <div class="capability-row" role="row">
+            <span role="cell"><i data-lucide="sigma"></i>公式与复杂对象</span><span role="cell">仅在有明确规则且能保持数学节点时处理</span><span role="cell">默认保护并进行结构指纹校验</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-band standards-band" id="standards">
+        <div class="section-heading compact-heading">
+          <p class="eyebrow">执行规范</p>
+          <h2>每个结果都要经过同一套门槛</h2>
+        </div>
+        <ol class="standards-flow">
+          <li><span>01</span><strong>固化文件版本</strong><p>记录当前模板和论文，后续替换必须重新确认。</p></li>
+          <li><span>02</span><strong>展示规则来源</strong><p>清单保留文件、位置、原文和信心度。</p></li>
+          <li><span>03</span><strong>绑定用户确认</strong><p>确认码只对当前文件和当前清单有效。</p></li>
+          <li><span>04</span><strong>只修改不合规项</strong><p>原稿已符合要求时，使用字节一致的保留模式。</p></li>
+          <li><span>05</span><strong>验证后再交付</strong><p>检查内容、对象、分页和每一页视觉效果。</p></li>
+        </ol>
+      </section>
+
+      <section class="content-band boundary-band" id="boundaries">
+        <div class="boundary-copy">
+          <p class="eyebrow">能力边界</p>
+          <h2>它是受控的论文排版工具</h2>
+          <p>它不会润色、改写或补写论文，也不进行查重、引用真实性和学术质量审查。</p>
+        </div>
+        <div class="boundary-columns">
+          <div class="boundary-list supported">
+            <div class="boundary-title"><i data-lucide="circle-check-big"></i><strong>自动工作范围</strong></div>
+            <ul>
+              <li>Word 格式来源和论文结构检查</li>
+              <li>明确规则的格式对比与修改</li>
+              <li>批注原样保留，不读取批注内容</li>
+              <li>新 Word 文档生成、命名和交付</li>
+            </ul>
+          </div>
+          <div class="boundary-list handoff">
+            <div class="boundary-title"><i data-lucide="hand"></i><strong>人工介入条件</strong></div>
+            <ul>
+              <li>规则缺失、冲突或无法对应论文结构</li>
+              <li>旧版 `.doc` 需要实际修改</li>
+              <li>修订记录、加密文件或损坏文件</li>
+              <li>复杂对象无法隔离或交付检查失败</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="proof-band" aria-labelledby="proof-title">
+        <div>
+          <p class="eyebrow">当前验证记录</p>
+          <h2 id="proof-title">展示数据来自开发环境的实际测试</h2>
+        </div>
+        <dl class="proof-metrics">
+          <div><dt>156</dt><dd>自动测试通过</dd></div>
+          <div><dt>90.35%</dt><dd>代码测试覆盖率</dd></div>
+          <div><dt>99.2%</dt><dd>测试样本规则输入缩减</dd></div>
+          <div><dt>0</dt><dd>演示站 API 请求</dd></div>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>论文格式修改 Agent · 静态交互演示</span>
+      <span><i data-lucide="database-zap"></i>不收集、不上传、不调用真实数据</span>
+    </footer>
+
+    <script src="./assets/lucide.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
