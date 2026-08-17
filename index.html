@@ -26,9 +26,11 @@
       </a>
       <nav class="site-nav" aria-label="主导航">
         <a href="#experience">体验</a>
+        <a href="#cases">案例</a>
         <a href="#capabilities">能力</a>
         <a href="#standards">规范</a>
         <a href="#boundaries">边界</a>
+        <a href="#usage">使用</a>
       </nav>
       <span class="privacy-state"><i data-lucide="shield-check"></i>无 API 连接</span>
     </header>
@@ -111,6 +113,50 @@
         </div>
       </section>
 
+      <section class="content-band case-study-band" id="cases">
+        <div class="section-heading">
+          <p class="eyebrow">案例演示</p>
+          <h2>从输入依据到交付结果，完整展示 Agent 如何判断</h2>
+          <p>选择不同结果，查看它如何区分可自动处理、无需修改和必须人工介入的任务。</p>
+        </div>
+        <div class="case-tabs" role="tablist" aria-label="选择预设案例">
+          <button class="case-tab active" type="button" role="tab" aria-selected="true" data-case="modify">需要修改</button>
+          <button class="case-tab" type="button" role="tab" aria-selected="false" data-case="preserve">无需修改</button>
+          <button class="case-tab" type="button" role="tab" aria-selected="false" data-case="handoff">人工介入</button>
+        </div>
+        <div class="case-grid" aria-live="polite">
+          <article class="case-card">
+            <div class="case-card-heading"><span>01</span><strong>输入材料</strong></div>
+            <p class="case-meta" id="case-source-meta">模板 + 论文 · 已脱敏虚构样例</p>
+            <blockquote id="case-source-quote">“模板规定正文宋体小四、1.5 倍行距；论文当前为宋体五号、单倍行距。”</blockquote>
+            <span class="case-label">可追溯来源</span>
+          </article>
+          <article class="case-card judgment-card">
+            <div class="case-card-heading"><span>02</span><strong>Agent 判断</strong></div>
+            <p class="case-meta" id="case-judgment-meta">把规则转换成可验证的差异</p>
+            <h3 id="case-judgment-title">存在明确差异，可以进入确认流程</h3>
+            <p id="case-judgment-text">页边距、正文和表题存在可定位差异；公式与复杂对象默认保护。</p>
+            <span class="case-label">判断依据</span>
+          </article>
+          <article class="case-card output-card">
+            <div class="case-card-heading"><span>03</span><strong>输出结果</strong></div>
+            <p class="case-meta" id="case-output-meta">结构化输出 · 可验证的 Word 交付</p>
+            <h3 id="case-output-title">生成候选 Word，确认后交付</h3>
+            <p id="case-output-text">完成内容数量、对象结构、分页和逐页视觉检查后，提供可下载文件。</p>
+            <span class="case-label" id="case-proof">适合展示完整修改闭环</span>
+          </article>
+        </div>
+        <div class="trace-strip" aria-label="案例追溯链">
+          <span><i data-lucide="file-search-2"></i><strong>原文依据</strong><small>文件与位置</small></span>
+          <i data-lucide="arrow-right" aria-hidden="true"></i>
+          <span><i data-lucide="brain-circuit"></i><strong>Agent 判断</strong><small>差异与风险</small></span>
+          <i data-lucide="arrow-right" aria-hidden="true"></i>
+          <span><i data-lucide="clipboard-check"></i><strong>待验证</strong><small>人工确认点</small></span>
+          <i data-lucide="arrow-right" aria-hidden="true"></i>
+          <span><i data-lucide="file-output"></i><strong>下一步</strong><small>修改或兜底</small></span>
+        </div>
+      </section>
+
       <section class="content-band capability-band" id="capabilities">
         <div class="section-heading">
           <p class="eyebrow">它能处理什么</p>
@@ -174,6 +220,58 @@
               <li>修订记录、加密文件或损坏文件</li>
               <li>复杂对象无法隔离或交付检查失败</li>
             </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-band evidence-band" id="evidence">
+        <div class="section-heading">
+          <p class="eyebrow">修改证据</p>
+          <h2>不只说“完成”，还要说清楚改了什么</h2>
+          <p>以下为公开演示样例的结构化记录，真实任务会绑定当前模板、论文版本和确认码。</p>
+        </div>
+        <div class="evidence-grid">
+          <div class="change-log-wrap">
+            <div class="subsection-heading"><i data-lucide="list-checks"></i><strong>示例修改清单</strong><span>4 类差异 · 2 项保护</span></div>
+            <div class="change-log" role="table" aria-label="示例修改清单">
+              <div class="change-row change-header" role="row"><span role="columnheader">对象</span><span role="columnheader">原状态</span><span role="columnheader">目标状态</span><span role="columnheader">结果</span></div>
+              <div class="change-row" role="row"><span role="cell">页面边距</span><span role="cell">上下 2.04 cm，左右 2.26 cm</span><span role="cell">上下 2.54 cm，左右 3.17 cm</span><span class="change-status changed" role="cell">已修改</span></div>
+              <div class="change-row" role="row"><span role="cell">正文</span><span role="cell">宋体五号，单倍行距</span><span role="cell">宋体小四，1.5 倍行距</span><span class="change-status changed" role="cell">已修改</span></div>
+              <div class="change-row" role="row"><span role="cell">公式对象</span><span role="cell">存在数学节点</span><span role="cell">保持原结构</span><span class="change-status protected" role="cell">已保护</span></div>
+              <div class="change-row" role="row"><span role="cell">批注</span><span role="cell">原文存在批注</span><span role="cell">不读取、不删除</span><span class="change-status protected" role="cell">已保护</span></div>
+            </div>
+          </div>
+          <div class="verification-panel">
+            <div class="subsection-heading"><i data-lucide="badge-check"></i><strong>交付验证状态</strong><span>最近验证：2026-08-17</span></div>
+            <ul class="verification-list">
+              <li><span><i data-lucide="circle-check"></i>文件完整性与用途</span><strong>通过</strong></li>
+              <li><span><i data-lucide="circle-check"></i>外部关系与危险对象</span><strong>通过</strong></li>
+              <li><span><i data-lucide="circle-check"></i>内容数量与对象结构</span><strong>通过</strong></li>
+              <li><span><i data-lucide="circle-check"></i>逐页视觉与下载 MIME</span><strong>通过</strong></li>
+              <li class="verification-note"><span><i data-lucide="clock-3"></i>演示流程耗时</span><strong>约 20 秒</strong><small>真实任务按页数、表格和复杂对象数量变化</small></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-band usage-band" id="usage">
+        <div class="section-heading">
+          <p class="eyebrow">实际使用</p>
+          <h2>公开页面展示方式，真实任务在飞书中完成</h2>
+          <p>本页面不能上传真实论文。真实接入链路是：飞书 Bot → Hermes Profile → thesis-workflow CLI → Word 交付。</p>
+        </div>
+        <div class="usage-grid">
+          <ol class="usage-steps">
+            <li><span>01</span><div><strong>发送两个文件</strong><p>先发送格式模板，再发送待检查或待修改论文，支持 `.docx`；旧版 `.doc` 需按边界规则处理。</p></div></li>
+            <li><span>02</span><div><strong>确认规则清单</strong><p>Agent 提取格式要求并返回确认码，只有确认后才进入修改阶段。</p></div></li>
+            <li><span>03</span><div><strong>接收新 Word</strong><p>完成验证后返回新的 Word 文件；异常任务会停在当前阶段并给出人工兜底原因。</p></div></li>
+          </ol>
+          <div class="support-matrix">
+            <div class="subsection-heading"><i data-lucide="file-stack"></i><strong>支持范围速览</strong></div>
+            <div class="support-row"><strong>`.docx`</strong><span>检测、规则提取、格式修改、逐页验证</span><b class="support-ok">自动</b></div>
+            <div class="support-row"><strong>`.doc`</strong><span>可读取与判断；无损修改需人工兜底</span><b class="support-review">复核</b></div>
+            <div class="support-row"><strong>批注</strong><span>保留原样，不读取批注内容</span><b class="support-ok">保护</b></div>
+            <div class="support-row"><strong>文本框/浮动对象</strong><span>先隔离风险，无法安全处理时停止</span><b class="support-review">复核</b></div>
           </div>
         </div>
       </section>
